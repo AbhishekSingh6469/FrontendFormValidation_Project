@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form {
+            background-color: aqua;
+            font-size: large;
+            color: brown;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 300px;
+            margin: auto;
+        }
+    </style>
+    
+    <script type="text/javascript">
+        function validationForm() {
+            let Userid = document.getElementById("a").value;
+            let cno = document.getElementById("b").value;
+            let pass = document.getElementById("c").value;
+            let cpass = document.getElementById("d").value;
+            
+        
+            if (Userid === "" || cno === "" || pass === "" || cpass === "") {
+                alert("No fields should be blank");
+                return false;
+            } 
+            if (cno.length !== 10) {
+                alert("Contact number must be of 10 digits");
+                return false;
+            } 
+            if (isNaN(cno)) {
+                alert("Enter a numeric value for contact number");
+                return false;
+            }
+            if (pass !== cpass) {
+                alert("Password and confirm password must be the same");
+                return false;
+            }
+            var x=document.getElementById("e").value;
+            var atposition=x.indexOf("@");  
+            var dotposition=x.lastIndexOf(".");  
+            if (atposition<1 || dotposition<atposition+2 || dotposition+2>=x.length){  
+             alert("Please enter a valid e-mail address \n atpostion:"+atposition+"\n dotposition:"+dotposition);  
+              return false;  
+             }  
+
+            return true; // form is valid
+        }
+    </script>
+</head>
+<body>
+    <form onsubmit="return validationForm();" method="post" action="result.html">
+        Userid: <input type="text" id="a" Placeholder="id"><br><br>
+        Contact number: <input type="number" id="b"><br><br>
+        Password: <input type="password" id="c"><br><br>
+        Confirm Password: <input type="password" id="d"><br><br>
+        Email id : <input type="email" name="email" id="e"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
